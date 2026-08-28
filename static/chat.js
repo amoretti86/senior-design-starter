@@ -1,7 +1,8 @@
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 const log = document.getElementById("chat-log");
-const clearButton = document.getElementById("clear-button")
+const clearButton = document.getElementById("clear-button");
+const conciseButton = document.getElementById("concise-button");
 
 function appendMessage(role, text) {
   const div = document.createElement("div");
@@ -12,6 +13,12 @@ function appendMessage(role, text) {
 }
 
 clearButton.addEventListener("click", async() => {
+  await fetch("api/reset", {method: "POST"});
+  log.innerHTML = "";
+  input.focus();
+});
+
+conciseButton.addEventListener("click", async() =>{
   await fetch("api/reset", {method: "POST"});
   log.innerHTML = "";
   input.focus();
