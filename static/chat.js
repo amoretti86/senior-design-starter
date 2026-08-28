@@ -35,6 +35,14 @@ form.addEventListener("submit", async (event) => {
     const data = await res.json();
     appendMessage("assistant", data.reply);
 
+    const clearButton = document.getElementById("clear-button");
+    
+    clearButton.addEventListener("click", async () => {
+      await fetch("/api/reset", { method: "POST" });
+      log.innerHTML = "";
+      input.focus();
+    });
+
     // TODO (HW1, "token-count display"): if you pick this feature,
     // read a token count from data (once the backend returns one)
     // and render it somewhere in the UI.
