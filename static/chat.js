@@ -3,6 +3,8 @@ const input = document.getElementById("message-input");
 const log = document.getElementById("chat-log");
 const clearButton = document.getElementById("clear-button");
 const conciseButton = document.getElementById("concise-button");
+const detailedButton = document.getElementById("detailed-button");
+const casualButton = document.getElementById("casual-button");
 
 function appendMessage(role, text) {
   const div = document.createElement("div");
@@ -19,6 +21,18 @@ clearButton.addEventListener("click", async() => {
 });
 
 conciseButton.addEventListener("click", async() =>{
+  await fetch("api/reset", {method: "POST"});
+  log.innerHTML = "";
+  input.focus();
+});
+
+detailedButton.addEventListener("click", async() =>{
+  await fetch("api/reset", {method: "POST"});
+  log.innerHTML = "";
+  input.focus();
+});
+
+casualButton.addEventListener("click", async() =>{
   await fetch("api/reset", {method: "POST"});
   log.innerHTML = "";
   input.focus();
