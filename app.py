@@ -34,13 +34,10 @@ def index():
 def chat():
     data = request.get_json(force=True)
     user_message = (data.get("message") or "").strip()
+
     if not user_message:
         return jsonify({"error": "message is required"}), 400
 
-    # TODO (HW1, "system-prompt selector"): if you pick this feature,
-    # read a chosen preset (e.g. "concise" / "detailed" / "casual")
-    # from the request body and turn it into a real system_prompt
-    # string passed to model_client.chat() below.
     system_prompt = None
 
     conversation.append({"role": "user", "content": user_message})
@@ -48,20 +45,19 @@ def chat():
     reply = model_client.chat(conversation, system_prompt=system_prompt)
     conversation.append(reply)
 
-    response_payload = {"reply": reply["content"]}
+    # Approximate token count using whitespace-separated words
+    token_count = sum(
+        len(message["content"].split())
+        for message in conversation
+    )
 
-    # TODO (HW1, "token-count display"): if you pick this feature,
-    # compute a token count for the conversation (a simple whitespace
-    # split is a fine approximation, you don't need a real tokenizer)
-    # and include it in response_payload.
+    response_payload = {
+        "reply": reply["content"],
+        "token_count": token_count
+    }
 
     return jsonify(response_payload)
 
-
-# TODO (HW1, "regenerate-response button"): if you pick this feature,
-# add a route (e.g. POST /api/regenerate) that drops the last
-# assistant reply and asks model_client for a new one using the same
-# last user message.
 
 
 @app.route("/api/reset", methods=["POST"])
