@@ -46,6 +46,10 @@ def chat():
     if not user_message:
         return jsonify({"error": "message is required"}), 400
 
+    # TODO (HW1, "system-prompt selector"): if you pick this feature,
+    # read a chosen preset (e.g. "concise" / "detailed" / "casual")
+    # from the request body and turn it into a real system_prompt
+    # string passed to model_client.chat() below.
     system_prompt = None
 
     conversation.append({"role": "user", "content": user_message})
@@ -54,13 +58,12 @@ def chat():
     conversation.append(reply)
 
     response_payload = {"reply": reply["content"]}
-    
 
     # TODO (HW1, "token-count display"): if you pick this feature,
     # compute a token count for the conversation (a simple whitespace
     # split is a fine approximation, you don't need a real tokenizer)
     # and include it in response_payload.
-    response_payload["token"] = token_counter(conversation)
+    response_payload["token_count"] = token_counter(conversation)
 
     return jsonify(response_payload)
 
