@@ -22,7 +22,16 @@ model_client = MockModelClient()
 # TODO (HW1, "conversation history"): if you pick this feature, make
 # this real: persist history per session/user, and display the full
 # back-and-forth in the UI, not just the latest exchange.
+
+def token_counter(conversation):
+    token_count_num = 0
+    for msg in conversation:
+        token_count_num += len(msg["content"].split())
+    return token_count_num
+
+
 conversation = []
+
 
 
 @app.route("/")
@@ -54,6 +63,7 @@ def chat():
     # compute a token count for the conversation (a simple whitespace
     # split is a fine approximation, you don't need a real tokenizer)
     # and include it in response_payload.
+    response_payload["token_count"] = token_counter(conversation)
 
     return jsonify(response_payload)
 
@@ -69,7 +79,6 @@ def reset():
     """Clears the in-memory conversation. Useful while testing."""
     conversation.clear()
     return jsonify({"status": "ok"})
-
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

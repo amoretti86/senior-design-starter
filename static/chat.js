@@ -1,6 +1,7 @@
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 const log = document.getElementById("chat-log");
+const tokenDisplay = document.getElementById("token-display");
 
 function appendMessage(role, text) {
   const div = document.createElement("div");
@@ -38,6 +39,7 @@ form.addEventListener("submit", async (event) => {
     // TODO (HW1, "token-count display"): if you pick this feature,
     // read a token count from data (once the backend returns one)
     // and render it somewhere in the UI.
+    tokenDisplay.textContent = `Tokens: ${data.token_count}`;
   } catch (e) {
     appendMessage("assistant", `Error: ${e.message}`);
   } finally {
