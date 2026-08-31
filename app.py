@@ -22,7 +22,16 @@ model_client = MockModelClient()
 # TODO (HW1, "conversation history"): if you pick this feature, make
 # this real: persist history per session/user, and display the full
 # back-and-forth in the UI, not just the latest exchange.
+
+def token_counter(conversation):
+    token_count_num = 0
+    for msg in conversation:
+        token_count_num += len(msg["content"].split())
+    return token_count_num
+
+
 conversation = []
+
 
 
 @app.route("/")
@@ -37,10 +46,6 @@ def chat():
     if not user_message:
         return jsonify({"error": "message is required"}), 400
 
-    # TODO (HW1, "system-prompt selector"): if you pick this feature,
-    # read a chosen preset (e.g. "concise" / "detailed" / "casual")
-    # from the request body and turn it into a real system_prompt
-    # string passed to model_client.chat() below.
     system_prompt = None
 
     conversation.append({"role": "user", "content": user_message})
@@ -49,11 +54,13 @@ def chat():
     conversation.append(reply)
 
     response_payload = {"reply": reply["content"]}
+    
 
     # TODO (HW1, "token-count display"): if you pick this feature,
     # compute a token count for the conversation (a simple whitespace
     # split is a fine approximation, you don't need a real tokenizer)
     # and include it in response_payload.
+    response_payload["token"] = token_counter(conversation)
 
     return jsonify(response_payload)
 
@@ -69,7 +76,6 @@ def reset():
     """Clears the in-memory conversation. Useful while testing."""
     conversation.clear()
     return jsonify({"status": "ok"})
-
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
