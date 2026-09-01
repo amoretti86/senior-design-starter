@@ -62,7 +62,26 @@ def chat():
 # add a route (e.g. POST /api/regenerate) that drops the last
 # assistant reply and asks model_client for a new one using the same
 # last user message.
+@app.route("/api/regenerate", methods=["POST"])
+def regenerate():
+    """Regenerates the assistant's response to the most recent user message."""
+    if not conversation:
+        return jsonify({"error": "no conversation to regenerate"}), 400
 
+    # Remove the previous assistant response.
+    if conversation[-1]["role"] == "assistant":
+        conversation.pop()
+
+    # Make sure there is still a user message to respond to.
+    if not conversation or conversation[-1]["role"] != "user":
+        return jsonify({"error": "no user message to regenerate"}), 400
+
+    system_prompt = None
+
+    reply = model_client.chat(conversation, system_prompt=system_prompt)
+    conversation.append(reply)
+
+    return jsonify({"reply": reply["content"]})
 
 @app.route("/api/reset", methods=["POST"])
 def reset():
