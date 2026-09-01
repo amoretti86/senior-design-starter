@@ -69,7 +69,15 @@ def reset():
     """Clears the in-memory conversation. Useful while testing."""
     conversation.clear()
     return jsonify({"status": "ok"})
+@app.route("/api/history", methods=["GET"])
+def history():
+    return jsonify(conversation)
 
+print("Registered routes:")
+print(app.url_map)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+
+
+
