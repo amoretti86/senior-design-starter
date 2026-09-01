@@ -38,6 +38,10 @@ form.addEventListener("submit", async (event) => {
     // TODO (HW1, "token-count display"): if you pick this feature,
     // read a token count from data (once the backend returns one)
     // and render it somewhere in the UI.
+
+    appendMessage(data.tokenCount + " tokens");
+    
+
   } catch (e) {
     appendMessage("assistant", `Error: ${e.message}`);
   } finally {
