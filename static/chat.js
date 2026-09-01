@@ -9,6 +9,17 @@ function appendMessage(role, text) {
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
 }
+async function loadHistory() {
+  const res = await fetch("/api/history");
+  const history = await res.json();
+
+  history.forEach(msg => {
+    appendMessage(msg.role, msg.content);
+  });
+}
+
+loadHistory();
+
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
