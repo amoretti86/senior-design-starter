@@ -76,5 +76,3 @@ def reset():
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
 
-git add app.py
-git commit -m "Token Counter Initalization"
