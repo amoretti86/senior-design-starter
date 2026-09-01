@@ -56,7 +56,7 @@ def chat():
     # and include it in response_payload.
 
 
-    response_payload["tokenCount"] = len(reply["content"].split())
+    response_payload["tokenCount"] = sum(len(x["content"].split()) for x in conversation) #Counts words in each message and adds them up, increases as conversation continues
     return jsonify(response_payload)
 
 

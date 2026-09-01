@@ -39,7 +39,7 @@ form.addEventListener("submit", async (event) => {
     // read a token count from data (once the backend returns one)
     // and render it somewhere in the UI.
 
-    appendMessage(data.tokenCount + " tokens");
+    appendMessage("info", data.tokenCount + " tokens"); //Displays token count
     
 
   } catch (e) {
