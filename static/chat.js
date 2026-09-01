@@ -45,3 +45,11 @@ form.addEventListener("submit", async (event) => {
     input.focus();
   }
 });
+
+const clearButton = document.getElementById("clear-button");
+
+clearButton.addEventListener("click", async () => {
+  await fetch("/api/reset", { method: "POST" });
+  log.innerHTML = "";
+  input.focus();
+});
