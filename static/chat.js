@@ -45,3 +45,15 @@ form.addEventListener("submit", async (event) => {
     input.focus();
   }
 });
+
+const clearButton = document.getElementById("clear-btn");
+
+clearButton.addEventListener("click", async () => {
+    await fetch("/api/reset", { method: "POST" });
+
+    const log = document.getElementById("chat-log");
+    const input = document.getElementById("message-input");
+
+    log.innerHTML = "";
+    input.focus();
+});
