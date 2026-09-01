@@ -9,11 +9,12 @@ No deployment, no API keys, no model download required to get this
 running. It uses MockModelClient by default (see model_client.py).
 """
 
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, session
 
 from model_client import MockModelClient
 
 app = Flask(__name__)
+app.secret_key = "oleisia-secret-key"  # Required for session management
 model_client = MockModelClient()
 
 # In-memory, single global conversation. Fine for a local demo app;
@@ -22,7 +23,6 @@ model_client = MockModelClient()
 # TODO (HW1, "conversation history"): if you pick this feature, make
 # this real: persist history per session/user, and display the full
 # back-and-forth in the UI, not just the latest exchange.
-conversation = []
 
 
 @app.route("/")
@@ -37,6 +37,8 @@ def chat():
     if not user_message:
         return jsonify({"error": "message is required"}), 400
 
+    conversation = session.get("conversation", [])
+
     # TODO (HW1, "system-prompt selector"): if you pick this feature,
     # read a chosen preset (e.g. "concise" / "detailed" / "casual")
     # from the request body and turn it into a real system_prompt
@@ -47,7 +49,7 @@ def chat():
 
     reply = model_client.chat(conversation, system_prompt=system_prompt)
     conversation.append(reply)
-
+    session["conversation"] = conversation
     response_payload = {"reply": reply["content"]}
 
     # TODO (HW1, "token-count display"): if you pick this feature,
@@ -64,10 +66,15 @@ def chat():
 # last user message.
 
 
+@app.route("/api/history", methods=["GET"])
+def history():
+    # Return the current user's full conversation history.
+    conversation = session.get("conversation", [])
+    return jsonify(conversation)
+
 @app.route("/api/reset", methods=["POST"])
 def reset():
-    """Clears the in-memory conversation. Useful while testing."""
-    conversation.clear()
+    session.pop("conversation", None)
     return jsonify({"status": "ok"})
 
 

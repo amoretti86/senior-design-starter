@@ -1,6 +1,7 @@
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 const log = document.getElementById("chat-log");
+const clearButton = document.getElementById("clear-button");
 
 function appendMessage(role, text) {
   const div = document.createElement("div");
@@ -9,6 +10,17 @@ function appendMessage(role, text) {
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
 }
+
+async function loadHistory() {
+  const res = await fetch("/api/history");
+  const history = await res.json();
+
+  history.forEach((message) => {
+    appendMessage(message.role, message.content);
+  });
+}
+
+loadHistory();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -44,4 +56,10 @@ form.addEventListener("submit", async (event) => {
     input.disabled = false;
     input.focus();
   }
+});
+
+clearButton.addEventListener("click", async () => {
+  await fetch("/api/reset", { method: "POST" });
+  log.innerHTML = "";
+  input.focus();
 });
