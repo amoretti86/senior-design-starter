@@ -55,6 +55,8 @@ def chat():
     # split is a fine approximation, you don't need a real tokenizer)
     # and include it in response_payload.
 
+
+    response_payload["tokenCount"] = len(reply["content"].split())
     return jsonify(response_payload)
 
 
@@ -73,3 +75,6 @@ def reset():
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+
+git add app.py
+git commit -m "Token Counter Initalization"
