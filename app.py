@@ -23,6 +23,11 @@ model_client = MockModelClient()
 # this real: persist history per session/user, and display the full
 # back-and-forth in the UI, not just the latest exchange.
 conversation = []
+SYSTEM_PROMPTS = {
+    "friendly": "Respond in a friendly and approachable way.",
+    "professional": "Respond in a professional and formal way.",
+    "concise": "Respond briefly and directly."
+}
 
 
 @app.route("/")
@@ -31,9 +36,11 @@ def index():
 
 
 @app.route("/api/chat", methods=["POST"])
+
 def chat():
     data = request.get_json(force=True)
     user_message = (data.get("message") or "").strip()
+    prompt_preset = data.get("prompt_preset", "friendly")
     if not user_message:
         return jsonify({"error": "message is required"}), 400
 
@@ -41,7 +48,11 @@ def chat():
     # read a chosen preset (e.g. "concise" / "detailed" / "casual")
     # from the request body and turn it into a real system_prompt
     # string passed to model_client.chat() below.
-    system_prompt = None
+
+    system_prompt = SYSTEM_PROMPTS.get(
+    prompt_preset,
+    SYSTEM_PROMPTS["friendly"]
+    )
 
     conversation.append({"role": "user", "content": user_message})
 

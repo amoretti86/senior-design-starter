@@ -1,7 +1,7 @@
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 const log = document.getElementById("chat-log");
-
+const promptSelector = document.getElementById("prompt-selector");
 function appendMessage(role, text) {
   const div = document.createElement("div");
   div.className = `msg ${role}`;
@@ -13,6 +13,7 @@ function appendMessage(role, text) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const message = input.value.trim();
+  const promptPreset = promptSelector.value;
   if (!message) return;
 
   appendMessage("user", message);
@@ -23,7 +24,10 @@ form.addEventListener("submit", async (event) => {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify({
+        message,
+        prompt_preset: promptPreset
+      }),
     });
 
     if (!res.ok) {
