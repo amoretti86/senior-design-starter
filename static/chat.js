@@ -1,6 +1,7 @@
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
-const log = document.getElementById("chat-log");
+const log = document.getElementById("chat-log"); 
+const tokenCount = document.getElementById("token-count"); // Get the token count element
 
 function appendMessage(role, text) {
   const div = document.createElement("div");
@@ -9,6 +10,7 @@ function appendMessage(role, text) {
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
 }
+
 
 const clearButton = document.getElementById("clear-button");
 clearButton.addEventListener("click", async () => {
@@ -45,6 +47,7 @@ form.addEventListener("submit", async (event) => {
     // TODO (HW1, "token-count display"): if you pick this feature,
     // read a token count from data (once the backend returns one)
     // and render it somewhere in the UI.
+    tokenCount.textContent = `Token Count: ${data.token_count}`; // Update the token count display
 
 
   } catch (e) {
