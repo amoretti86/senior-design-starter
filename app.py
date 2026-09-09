@@ -55,6 +55,16 @@ def chat():
     # split is a fine approximation, you don't need a real tokenizer)
     # and include it in response_payload.
 
+    token_count = sum(
+        len(message["content"].split()) 
+        for message in conversation
+    )
+
+    response_payload = {
+        "reply": reply["content"],
+        "token_count": token_count
+    }
+    
     return jsonify(response_payload)
 
 
