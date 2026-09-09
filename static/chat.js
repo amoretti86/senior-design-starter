@@ -10,6 +10,13 @@ function appendMessage(role, text) {
   log.scrollTop = log.scrollHeight;
 }
 
+const clearButton = document.getElementById("clear-button");
+clearButton.addEventListener("click", async () => {
+await fetch("/api/reset", { method: "POST" });
+log.innerHTML = "";
+input.focus();
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const message = input.value.trim();
@@ -38,6 +45,8 @@ form.addEventListener("submit", async (event) => {
     // TODO (HW1, "token-count display"): if you pick this feature,
     // read a token count from data (once the backend returns one)
     // and render it somewhere in the UI.
+
+
   } catch (e) {
     appendMessage("assistant", `Error: ${e.message}`);
   } finally {
