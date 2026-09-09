@@ -1,6 +1,10 @@
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 const log = document.getElementById("chat-log");
+const clearButton = document.getElementById("clear-button");
+const conciseButton = document.getElementById("concise-button");
+const detailedButton = document.getElementById("detailed-button");
+const casualButton = document.getElementById("casual-button");
 
 function appendMessage(role, text) {
   const div = document.createElement("div");
@@ -9,6 +13,30 @@ function appendMessage(role, text) {
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
 }
+
+clearButton.addEventListener("click", async() => {
+  await fetch("api/reset", {method: "POST"});
+  log.innerHTML = "";
+  input.focus();
+});
+
+conciseButton.addEventListener("click", async() =>{
+  await fetch("api/reset", {method: "POST"});
+  log.innerHTML = "";
+  input.focus();
+});
+
+detailedButton.addEventListener("click", async() =>{
+  await fetch("api/reset", {method: "POST"});
+  log.innerHTML = "";
+  input.focus();
+});
+
+casualButton.addEventListener("click", async() =>{
+  await fetch("api/reset", {method: "POST"});
+  log.innerHTML = "";
+  input.focus();
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
